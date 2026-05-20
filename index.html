@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="space">
+    <main class="game-shell">
+      <header class="top-bar" aria-label="Game stats">
+        <div class="title-block">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <h1>NEON SNAKE</h1>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">High Score</span>
+          <strong id="highScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Level</span>
+          <strong id="level">1</strong>
+        </div>
+        <div class="stat-card power-card">
+          <span class="stat-label">Powerup</span>
+          <strong id="powerStatus">READY</strong>
+        </div>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <section class="arena-wrap" aria-label="Snake game area">
+        <canvas id="gameCanvas" width="640" height="640" aria-label="Snake game board"></canvas>
+        <div class="mood-emoji" id="moodEmoji" aria-live="polite" aria-label="Snake mood">😎</div>
+        <div class="countdown-banner" id="countdownBanner" aria-live="polite"></div>
+        <div class="level-toast" id="levelToast" aria-live="polite"></div>
+
+        <div class="overlay active" id="homeScreen">
+          <div class="overlay-panel">
+            <p class="eyebrow">ARCADE '90s</p>
+            <h2 class="home-title" data-text="NEON SNAKE">NEON SNAKE</h2>
+            <p class="press-start">PRESS START</p>
+            <div class="home-score">
+              <span>High Score</span>
+              <strong id="homeHighScore">0</strong>
+            </div>
+            <div class="profile-maker" aria-label="Player profile">
+              <div class="profile-icon" id="profileIcon" aria-hidden="true">P1</div>
+              <label class="profile-label">
+                Player name
+                <input id="playerName" type="text" maxlength="12" placeholder="PLAYER 1" autocomplete="off" />
+              </label>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-group" aria-label="Difficulty">
+                <span class="group-label">Difficulty</span>
+                <div class="difficulty-grid" id="difficultyOptions">
+                  <button class="choice-card" type="button" data-difficulty="easy" aria-pressed="false">
+                    <span>Easy</span>
+                    <small>1UP</small>
+                  </button>
+                  <button class="choice-card active" type="button" data-difficulty="medium" aria-pressed="true">
+                    <span>Medium</span>
+                    <small>2UP</small>
+                  </button>
+                  <button class="choice-card" type="button" data-difficulty="hard" aria-pressed="false">
+                    <span>Hard</span>
+                    <small>Boss</small>
+                  </button>
+                </div>
+              </div>
+              <label>
+                Snake skin
+                <select id="skin">
+                  <option value="pixel" selected>Pixel Viper</option>
+                  <option value="dragon">Neon Dragon</option>
+                  <option value="plasma">Plasma Worm</option>
+                  <option value="synth">Synth Snake</option>
+                </select>
+              </label>
+              <label>
+                Background theme
+                <select id="theme">
+                  <option value="space" selected>Space</option>
+                  <option value="arcade">Arcade Room</option>
+                  <option value="city">Cyber City</option>
+                </select>
+              </label>
+              <label class="toggle-row">
+                <input id="obstaclesMode" type="checkbox" />
+                <span>Obstacles mode</span>
+              </label>
+            </div>
+            <div class="button-stack">
+              <button id="startButton" class="primary-button" type="button">Start Game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay" id="gameOverScreen">
+          <div class="overlay-panel">
+            <p class="eyebrow">INSERT COIN</p>
+            <div class="game-over-emoji" aria-hidden="true">😂</div>
+            <h2 class="danger-title" data-text="GAME OVER">GAME OVER</h2>
+            <div class="score-summary" aria-label="Game over scores">
+              <p>Final score <strong id="finalScore">0</strong></p>
+              <p>High score <strong id="gameOverHighScore">0</strong></p>
+            </div>
+            <div class="button-stack">
+              <button id="playAgainButton" class="primary-button" type="button">PLAY AGAIN</button>
+              <button id="homeButton" class="secondary-button" type="button">BACK TO HOME</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pause-banner" id="pauseBanner">Paused</div>
+      </section>
+
+      <section class="control-deck" aria-label="Game controls">
+        <div class="mobile-pad" aria-label="Mobile direction controls">
+          <button type="button" data-direction="up" aria-label="Move up">↑</button>
+          <button type="button" data-direction="left" aria-label="Move left">←</button>
+          <button type="button" data-direction="down" aria-label="Move down">↓</button>
+          <button type="button" data-direction="right" aria-label="Move right">→</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
